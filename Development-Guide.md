@@ -19,23 +19,18 @@ In this mode, the server directly proxies the socks requests.<br>
 <img src="https://github.com/hanzezhenalex/socks5-proxy/assets/131222191/4dc94a39-6a50-4fa5-b291-66f4b7a5a74b" width=600px height=500px><br>
 To process protocol itself, we set all the protocol related handlers to the TcpServer.
 ``` go
-//
+// src/cmd/server/main.go:58
 func registerMiddlewares(s *src.TcpServer, local bool, dialer src.Dialer) {
-	if local {
-		logrus.Info("running in local mode")
-		s.Use(
-			protocol.AuthMethodNegotiation([]byte{protocol.NoAuthenticationRequired}),
-			protocol.Auth(),
-			protocol.CommandNegotiation([]byte{protocol.Connect}),
-			protocol.Command(dialer),
-		)
-	} else {
-		logrus.Info("running in remote mode")
-		s.Use(
-			protocol.ServerSayHello(),
-			protocol.CommandNegotiation([]byte{protocol.Connect}),
-			protocol.Command(dialer),
-		)
-	}
+    if local {
+        logrus.Info("running in local mode")
+	s.Use(
+	    protocol.AuthMethodNegotiation([]byte{protocol.NoAuthenticationRequired}),
+	    protocol.Auth(),
+	    protocol.CommandNegotiation([]byte{protocol.Connect}),
+	    protocol.Command(dialer),
+	)
+    } else {
+	... ...
+    }
 }
 ```
