@@ -1,1 +1,2 @@
 ![proxy](https://github.com/hanzezhenalex/socks5-proxy/assets/131222191/8b4411c1-92ce-4819-9b86-e56bfe84ba35)
+![local-mode](https://github.com/hanzezhenalex/socks5-proxy/assets/131222191/4dc94a39-6a50-4fa5-b291-66f4b7a5a74b)
